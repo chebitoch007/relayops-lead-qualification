@@ -21,7 +21,7 @@ const envSchema = z.object({
 
   // AI
   GEMINI_API_KEY: z.string().optional(),
-  GEMINI_MODEL: z.string().default('gemini-1.5-pro'),
+  GEMINI_MODEL: z.string().default('gemini-2.5-flash'),
 
   // CRM
   CRM_PROVIDER: z
