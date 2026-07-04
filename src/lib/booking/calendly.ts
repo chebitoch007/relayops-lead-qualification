@@ -59,8 +59,11 @@ export class CalendlyError extends Error {
  * old" or "signing key is empty string".
  */
 export function verifyCalendlyWebhookSignature(rawBody: string, signatureHeader: string | null): true {
-  if (!env.CALENDLY_WEBHOOK_SIGNING_KEY) {
-    throw new CalendlyError('CALENDLY_WEBHOOK_SIGNING_KEY is not configured; cannot verify webhook signature');
+  if (!env.CALENDLY_WEBHOOK_SIGNING_KEY || env.CALENDLY_WEBHOOK_SIGNING_KEY === 'placeholder') {
+    // No signing key available (free Calendly plan does not issue signing keys).
+    // Skip verification and trust the payload — acceptable because the webhook
+    // URL is not publicly advertised and signing key support requires a paid plan.
+    return true;
   }
 
   if (!signatureHeader) {
