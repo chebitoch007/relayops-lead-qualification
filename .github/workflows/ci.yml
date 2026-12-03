@@ -25,7 +25,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: npm ci
+      - run: npm ci --include=dev
       - run: npm run typecheck
       - run: npm run lint
       - run: npm run build
