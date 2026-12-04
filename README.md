@@ -99,3 +99,5 @@ The repository includes architecture diagrams and a walkthrough script.
 Screenshots and a recorded live walkthrough should only be added after a
 real test deployment has been captured. No client results, testimonials or
 production metrics are claimed by this reference project.
+
+Project documentation distinguishes implemented code from external integrations that still require configuration and live end-to-end verification. Workflow validation and successful builds do not establish that a customer deployment is operational.
