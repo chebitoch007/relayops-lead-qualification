@@ -204,3 +204,10 @@ schema already has `ENABLE_SLACK_NOTIFICATIONS` / `ENABLE_WHATSAPP_NOTIFICATIONS
 `NotificationChannel` in `types/index.ts` already includes `'slack' |
 'discord' | 'whatsapp'` alongside `'email'` — so adding them later is a
 config flip plus a new notification module, not a rearchitecture.
+
+
+## Verification and deployment status
+
+The architecture and code paths described above document the implementation; they do not by themselves establish that a deployed instance has passed end-to-end testing. Before describing the workflow as operational for a customer, verify the required provider credentials, CRM read/write behaviour, email delivery, Calendly webhook signatures, and the selected booking callback path in a non-production environment.
+
+The n8n export is inactive by default and includes placeholder downstream integrations. Import it into the target n8n instance, replace placeholders, configure credentials, and execute test runs before activation. Structural validation checks workflow consistency only; it does not verify external service behaviour.
